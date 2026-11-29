@@ -8,6 +8,14 @@ and Prettier for code formatting.
 
 None right now.
 
+## State Guesser
+
+`/tools/state-guesser` is a map quiz of the 50 states. Map paths in
+`src/lib/data/us-states.json` were generated from the `us-atlas` Albers USA
+TopoJSON (public domain US Census data, ISC-licensed package), which places
+Alaska and Hawaii as insets. Game logic lives in
+`src/routes/(app)/tools/state-guesser/game.js` and is covered by `pnpm test`.
+
 ## Feature research
 
 Requirements, architecture considerations, security guidance, and unresolved

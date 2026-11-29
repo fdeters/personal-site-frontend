@@ -281,7 +281,7 @@
     <ol>
       <li><a href="/">Forrest Deters</a></li>
       <li aria-hidden="true">›</li>
-      <li><a href="/tools">Tools</a></li>
+      <li><a href="/tools">Tools and Games</a></li>
       <li aria-hidden="true">›</li>
       <li aria-current="page">Ranked Choice Voting</li>
     </ol>

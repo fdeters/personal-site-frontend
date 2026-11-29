@@ -123,7 +123,14 @@
               </span>
               <span class="tool-arrow" aria-hidden="true">↗</span>
             </a>
-            <a class="all-tools" href="/tools">See all tools ↗</a>
+            <a class="tool-link" href="/tools/state-guesser">
+              <span>
+                <strong>State Guesser</strong>
+                <small>A configurable map quiz of the 50 states.</small>
+              </span>
+              <span class="tool-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="all-tools" href="/tools">See all tools and games ↗</a>
           </div>
         </section>
       </div>
