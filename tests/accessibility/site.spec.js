@@ -36,6 +36,7 @@ for (const colorScheme of ['light', 'dark']) {
       '/',
       '/tools',
       '/tools/ranked-choice',
+      '/tools/state-guesser',
       '/design-refined',
     ]) {
       test(`${route} has no detectable accessibility violations`, async ({
@@ -370,7 +371,7 @@ for (const colorScheme of ['light', 'dark']) {
         'font-size',
         '16px'
       );
-      await expect(page.locator('.tool-link small')).toHaveCSS(
+      await expect(page.locator('.tool-link small').first()).toHaveCSS(
         'font-size',
         '16px'
       );
@@ -381,10 +382,9 @@ for (const colorScheme of ['light', 'dark']) {
         'font-size',
         '16px'
       );
-      await expect(page.locator('.tool-directory-card small')).toHaveCSS(
-        'font-size',
-        '16px'
-      );
+      await expect(
+        page.locator('.tool-directory-card small').first()
+      ).toHaveCSS('font-size', '16px');
 
       await gotoHydratedPage(page, '/tools/ranked-choice');
       await expect(page.locator('.voting-tool > p').nth(1)).toHaveCSS(
@@ -427,6 +427,7 @@ for (const colorScheme of ['light', 'dark']) {
       );
       const toolCardBackground = await page
         .locator('.tool-link')
+        .first()
         .evaluate((element) => getComputedStyle(element).backgroundColor);
       expect(instagramBackground).not.toBe(toolCardBackground);
 
@@ -451,13 +452,13 @@ for (const colorScheme of ['light', 'dark']) {
       ).toHaveAttribute('href', '/');
       await expect(
         directoryBreadcrumb.locator('[aria-current="page"]')
-      ).toHaveText('Tools');
+      ).toHaveText('Tools and Games');
       await expect(page.locator('.tool-directory > p')).toHaveText(
         "Things I've made to use in my day-to-day life. You can use them too. If you want."
       );
-      await expect(page.locator('.tool-directory-card small')).toHaveText(
-        'Make a group decision with minimal heartbreak.'
-      );
+      await expect(
+        page.locator('.tool-directory-card small').first()
+      ).toHaveText('Make a group decision with minimal heartbreak.');
       await expect(page.locator('.tool-header')).toHaveCSS(
         'border-bottom-width',
         '2px'
@@ -471,7 +472,7 @@ for (const colorScheme of ['light', 'dark']) {
         votingBreadcrumb.getByRole('link', { name: 'Forrest Deters' })
       ).toHaveAttribute('href', '/');
       await expect(
-        votingBreadcrumb.getByRole('link', { name: 'Tools' })
+        votingBreadcrumb.getByRole('link', { name: 'Tools and Games' })
       ).toHaveAttribute('href', '/tools');
       await expect(
         votingBreadcrumb.locator('[aria-current="page"]')
@@ -634,7 +635,9 @@ for (const colorScheme of ['light', 'dark']) {
         'aria-checked',
         String(next === 'dark')
       );
-      await page.getByRole('link', { name: 'See all tools ↗' }).click();
+      await page
+        .getByRole('link', { name: 'See all tools and games ↗' })
+        .click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', next);
       await page.reload();
       await expect(page.locator('html')).toHaveAttribute('data-theme', next);
