@@ -20,7 +20,8 @@ Name new feature branches like this: `feature/<name>`. For example, `feature/dar
 
 ## Building
 
-Use Node.js 26 and pnpm 12.18.0 (the version specified by `packageManager`).
+Use Node.js 26 and the pnpm version range specified by
+`devEngines.packageManager` in `package.json`.
 To install dependencies and create a production version of the app:
 
 ```bash
@@ -34,9 +35,9 @@ pnpm build
 You can preview the production build with `pnpm preview`.
 
 The default build uses `@sveltejs/adapter-vercel`. Vercel selects Node.js 26
-from the `engines.node` setting in `package.json` and uses the pinned pnpm
-version from the install command in `vercel.json` (keep it in sync with
-`packageManager`).
+from the `engines.node` setting in `package.json` and installs pnpm through the
+install command in `vercel.json` (keep its version range in sync with
+`devEngines.packageManager`).
 
 ## Testing
 
