@@ -3,6 +3,7 @@ node_modules
 /build
 /.svelte-kit
 /.vercel
+/.pnpm-cli
 /package
 /playwright-report
 /test-results

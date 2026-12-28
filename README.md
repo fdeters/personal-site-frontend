@@ -35,9 +35,9 @@ pnpm build
 You can preview the production build with `pnpm preview`.
 
 The default build uses `@sveltejs/adapter-vercel`. Vercel selects Node.js 26
-from the `engines.node` setting in `package.json` and installs pnpm through the
-install command in `vercel.json` (keep its version range in sync with
-`devEngines.packageManager`).
+from the `engines.node` setting in `package.json` and installs pnpm with `npm install --prefix .pnpm-cli` (in `vercel.json`) so npm
+never evaluates `devEngines.packageManager`. Keep its version range in sync with
+that field.
 
 ## Testing
 

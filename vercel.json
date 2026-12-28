@@ -1,3 +1,4 @@
 {
-  "installCommand": "npx --yes pnpm@^12.18.0 install --frozen-lockfile"
+  "installCommand": "npm install --no-save --prefix .pnpm-cli pnpm@^12.18.0 && .pnpm-cli/node_modules/.bin/pnpm install --frozen-lockfile",
+  "buildCommand": ".pnpm-cli/node_modules/.bin/pnpm run build"
 }
