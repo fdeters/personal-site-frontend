@@ -32,12 +32,7 @@ for (const colorScheme of ['light', 'dark']) {
   test.describe(`${colorScheme} mode`, () => {
     test.use({ colorScheme });
 
-    for (const route of [
-      '/',
-      '/tools',
-      '/tools/ranked-choice',
-      '/design-refined',
-    ]) {
+    for (const route of ['/', '/tools', '/tools/ranked-choice']) {
       test(`${route} has no detectable accessibility violations`, async ({
         page,
       }) => {
@@ -393,7 +388,7 @@ for (const colorScheme of ['light', 'dark']) {
       );
     });
 
-    test('homepage redesign copy and layout are in place', async ({ page }) => {
+    test('homepage copy and layout are in place', async ({ page }) => {
       await gotoHydratedPage(page, '/');
       await expect(page.locator('.site-header')).toHaveCSS(
         'border-bottom-width',
@@ -533,8 +528,8 @@ for (const colorScheme of ['light', 'dark']) {
       await expectNoAccessibilityViolations(page);
     });
 
-    test('refined preview navigation and tool links work', async ({ page }) => {
-      await gotoHydratedPage(page, '/design-refined');
+    test('homepage navigation and tool links work', async ({ page }) => {
+      await gotoHydratedPage(page, '/');
       await expect(
         page.getByRole('link', { name: 'Metro', exact: true })
       ).toHaveCSS('text-decoration-line', 'underline');
@@ -553,22 +548,11 @@ for (const colorScheme of ['light', 'dark']) {
       ).toBeVisible();
     });
 
-    test('design preview keyboard focus uses a dark outline', async ({
-      page,
-    }) => {
-      await gotoHydratedPage(page, '/design-previews');
-      const selector = page.getByRole('button', {
-        name: /The Creative Studio/,
-      });
-      await selector.focus();
-      await expect(selector).toHaveCSS('outline-color', 'rgb(91, 46, 13)');
-    });
-
-    test('refined preview jump links highlight their targets and support keyboard navigation', async ({
+    test('homepage jump links highlight their targets and support keyboard navigation', async ({
       page,
     }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await gotoHydratedPage(page, '/design-refined');
+      await gotoHydratedPage(page, '/');
       await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
 
       await page.keyboard.press('Tab');
@@ -598,7 +582,7 @@ for (const colorScheme of ['light', 'dark']) {
       await expect(page).toHaveURL(/#music$/);
       await expect(music).toHaveClass(/jump-highlight/);
 
-      await page.goto('/design-refined#tools');
+      await page.goto('/#tools');
       await expect(page.locator('#tools')).toHaveClass(/jump-highlight/);
       await expect(
         page.getByRole('link', { name: 'Instagram', exact: true })
@@ -607,7 +591,7 @@ for (const colorScheme of ['light', 'dark']) {
 
     test('jump highlighting clears and can be replayed', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await gotoHydratedPage(page, '/design-refined');
+      await gotoHydratedPage(page, '/');
       const link = page.getByRole('link', { name: 'Music', exact: true });
       const target = page.locator('#music');
       await link.click();
@@ -693,32 +677,12 @@ for (const colorScheme of ['light', 'dark']) {
       expect(darkSection.spacing).toBeGreaterThan(lightSection.spacing);
     });
 
-    test('refined preview uses smooth scrolling when motion is allowed', async ({
+    test('homepage uses smooth scrolling when motion is allowed', async ({
       page,
     }) => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
-      await gotoHydratedPage(page, '/design-refined');
+      await gotoHydratedPage(page, '/');
       await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
-    });
-
-    test('each design preview is accessible and links to the voting tool', async ({
-      page,
-    }) => {
-      await gotoHydratedPage(page, '/design-previews');
-      for (const name of [
-        'The Personal Index',
-        'The Creative Studio',
-        'The Field Notes',
-        'The Digital Commons',
-      ]) {
-        const button = page.getByRole('button', { name: new RegExp(name) });
-        await button.click();
-        await expect(button).toHaveAttribute('aria-pressed', 'true');
-        await expect(
-          page.locator('.concept a[href="/tools/ranked-choice"]')
-        ).toBeVisible();
-        await expectNoAccessibilityViolations(page);
-      }
     });
   });
 }
