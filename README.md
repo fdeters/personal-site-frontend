@@ -39,6 +39,12 @@ from the `engines.node` setting in `package.json` and installs pnpm with `npm in
 never evaluates `devEngines.packageManager`. Keep its version range in sync with
 that field.
 
+## Images
+
+Use `<enhanced:img>` from `@sveltejs/enhanced-img` for photos so the build
+generates AVIF/WebP and a `srcset`. Keep the source image modestly sized (for
+example, about 1600px wide) and set `sizes` to match the rendered width.
+
 ## Testing
 
 Run the formatting and unit test checks with `pnpm lint` and `pnpm test`.
