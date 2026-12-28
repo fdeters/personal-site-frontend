@@ -38,6 +38,12 @@ from the `engines.node` setting in `package.json` and uses the pinned pnpm
 version from the install command in `vercel.json` (keep it in sync with
 `packageManager`).
 
+## Images
+
+Use `<enhanced:img>` from `@sveltejs/enhanced-img` for photos so the build
+generates AVIF/WebP and a `srcset`. Keep the source image modestly sized (for
+example, about 1600px wide) and set `sizes` to match the rendered width.
+
 ## Testing
 
 Run the formatting and unit test checks with `pnpm lint` and `pnpm test`.
