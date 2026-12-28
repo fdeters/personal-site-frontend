@@ -1,5 +1,5 @@
 <script>
-  import portrait from '#lib/assets/images/tokyo-drama.jpg';
+  import portrait from '#lib/assets/images/headshot.jpg';
   import topics from '#lib/data/topics.json';
   import '#lib/styles/in-page-navigation.css';
   import { inPageNavigation } from '#lib/in-page-navigation.js';
@@ -42,7 +42,8 @@
           </p>
         </div>
         <div class="portrait">
-          <img src={portrait} alt="Forrest in front of a temple in Tokyo" />
+          <img src={portrait} alt="Forrest smiling in a tan blazer and tie, with autumn foliage behind him"
+          />
         </div>
       </section>
 
@@ -264,7 +265,7 @@
     width: 100%;
     height: 340px;
     object-fit: cover;
-    object-position: center 35%;
+    object-position: center 42%;
   }
   .content-section {
     display: grid;
