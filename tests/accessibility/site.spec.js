@@ -553,17 +553,6 @@ for (const colorScheme of ['light', 'dark']) {
       ).toBeVisible();
     });
 
-    test('design preview keyboard focus uses a dark outline', async ({
-      page,
-    }) => {
-      await gotoHydratedPage(page, '/design-previews');
-      const selector = page.getByRole('button', {
-        name: /The Creative Studio/,
-      });
-      await selector.focus();
-      await expect(selector).toHaveCSS('outline-color', 'rgb(91, 46, 13)');
-    });
-
     test('refined preview jump links highlight their targets and support keyboard navigation', async ({
       page,
     }) => {
@@ -699,26 +688,6 @@ for (const colorScheme of ['light', 'dark']) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await gotoHydratedPage(page, '/design-refined');
       await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
-    });
-
-    test('each design preview is accessible and links to the voting tool', async ({
-      page,
-    }) => {
-      await gotoHydratedPage(page, '/design-previews');
-      for (const name of [
-        'The Personal Index',
-        'The Creative Studio',
-        'The Field Notes',
-        'The Digital Commons',
-      ]) {
-        const button = page.getByRole('button', { name: new RegExp(name) });
-        await button.click();
-        await expect(button).toHaveAttribute('aria-pressed', 'true');
-        await expect(
-          page.locator('.concept a[href="/tools/ranked-choice"]')
-        ).toBeVisible();
-        await expectNoAccessibilityViolations(page);
-      }
     });
   });
 }

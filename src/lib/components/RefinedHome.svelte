@@ -13,7 +13,6 @@
   {#if preview}
     <aside class="preview-notice" aria-label="Preview information">
       <span>Refined design preview</span>
-      <a href="/design-previews">Compare the original directions ↗</a>
     </aside>
   {/if}
 
@@ -42,7 +41,9 @@
           </p>
         </div>
         <div class="portrait">
-          <img src={portrait} alt="Forrest smiling in a tan blazer and tie, with autumn foliage behind him"
+          <img
+            src={portrait}
+            alt="Forrest smiling in a tan blazer and tie, with autumn foliage behind him"
           />
         </div>
       </section>
@@ -181,10 +182,6 @@
     font-size: 12px;
     font-weight: 650;
   }
-  .preview-notice a {
-    color: #f5d399;
-  }
-  .preview-notice a,
   nav a,
   .all-tools,
   footer a {
