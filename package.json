@@ -6,7 +6,7 @@
     "packageManager": {
       "name": "pnpm",
       "version": "^12.18.0",
-      "onFail": "error"
+      "onFail": "warn"
     }
   },
   "engines": {
